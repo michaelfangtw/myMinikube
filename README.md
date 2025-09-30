@@ -12,8 +12,7 @@ set alias to your .bashrc
 ```
 alias kubectl="minikube kubectl --"
 kubectl get pods --all-namespaces
-```
-```
+
 NAMESPACE             NAME                                    READY   STATUS      RESTARTS      AGE
 kube-system           coredns-66bc5c9577-j4mt5                1/1     Running     0             62m
 kube-system           etcd-minikube                           1/1     Running     0             62m
@@ -53,11 +52,11 @@ https://localhost
 Global Settings/Settings/server-url
 https://192.168.68.230
 ```
-## delete existing wrong ns(if existing)
+## delete currpted  ns(if existing)
 ```
 #pre
 kubectl get ns
-kubectl delete ns cattle-system # to sure no cattle* namespace
+kubectl delete ns cattle-system # remove  cattle* namespace
 
 ```
 ## import existing minikue/Generic 
@@ -69,6 +68,8 @@ curl --insecure -sfL https://192.168.68.230/v3/import/ldvq2tr8j6wqgnpdqhk9d7jq9m
 ## successfuly created 3 cattle* namespace
 ```
 kubectl get ns
+#cattle-* namespace are all active.
+
 
 NAME                          STATUS   AGE
 cattle-fleet-system           Active   6m56s
@@ -80,6 +81,6 @@ kube-public                   Active   56m
 kube-system                   Active   56m
 local                         Active   41m
 ```
-## dont import two same clusters into rancher 
+## Don't register the same cluster in rancher twice, it will corrupt. 
 
 
