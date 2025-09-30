@@ -1,4 +1,4 @@
-# install minikube
+# Install Minikube
 ```
 
 reference:https://minikube.sigs.k8s.io/docs/start/?arch=%2Flinux%2Fx86-64%2Fstable%2Fbinary+download
@@ -23,7 +23,7 @@ kube-system           kube-scheduler-minikube                 1/1     Running   
 kube-system           storage-provisioner                     1/1     Running     1 (61m ago)   62m
 ```
 
-## install rancher
+# Install Rancher
 ```
 services:
   rancher:
@@ -42,30 +42,30 @@ and testing rancher dashboard
 https://localhost
 
 ```
-## start minikube
+## Start Minikube
 ```
     minikube start --driver docker
 ```
-## start rancher
-# change rancher server url to ip
+## Start Rancher
+## Change Rancher Server URL to IP
 ```
 Global Settings/Settings/server-url
 https://192.168.68.230
 ```
-## delete currpted  ns(if existing)
+## Delete Corrupted Namespaces (if existing)
 ```
 #pre
 kubectl get ns
 kubectl delete ns cattle-system # remove  cattle* namespace
 
 ```
-## import existing minikue/Generic 
+## Import Existing Minikube/Generic Cluster 
 ```
 #Registration
 curl --insecure -sfL https://192.168.68.230/v3/import/ldvq2tr8j6wqgnpdqhk9d7jq9mkz8cf2p5w4fmj648pgjwjrzn9q58_c-m-f9dw9rt6.yaml | kubectl apply -f -
 
 ```
-## successfuly created 3 cattle* namespace
+## Successfully Created cattle-* Namespaces
 ```
 kubectl get ns
 #cattle-* namespace are all active.
@@ -81,6 +81,4 @@ kube-public                   Active   56m
 kube-system                   Active   56m
 local                         Active   41m
 ```
-## Don't register the same cluster in rancher twice, it will corrupt. 
-
-
+## Warning: Do not register the same cluster twice
