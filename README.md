@@ -1,14 +1,13 @@
 # Install Minikube
+## reference
 ```
-
-reference:https://minikube.sigs.k8s.io/docs/start/?arch=%2Flinux%2Fx86-64%2Fstable%2Fbinary+download
+https://minikube.sigs.k8s.io/docs/start/?arch=%2Flinux%2Fx86-64%2Fstable%2Fbinary+download
 
 curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
 sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
 
 ```
 
-set alias to your .bashrc
 ```
 alias kubectl="minikube kubectl --"
 kubectl get pods --all-namespaces
@@ -22,6 +21,41 @@ kube-system           kube-proxy-42jz8                        1/1     Running   
 kube-system           kube-scheduler-minikube                 1/1     Running     0             62m
 kube-system           storage-provisioner                     1/1     Running     1 (61m ago)   62m
 ```
+# Start Minikube at startup
+
+```
+# vi /usr/lib/systemd/system/minikube.service
+[Unit]
+Description=minikube
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/root
+ExecStart=/usr/bin/minikube start --embed-certs --driver=none --force
+ExecStop=/usr/bin/minikube stop
+
+[Install]
+WantedBy=multi-user.target
+```
+```
+# daemon reload
+systemctl daemon-reload 
+systemctl enable minikube
+systemctl start minikube
+```
+
+```
+# minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+```
+
 
 # Install Rancher
 ```
